@@ -437,11 +437,21 @@
         "openWorldHint": true,
         "readOnlyHint": false
       },
-      "description": "Deploy a Scalix Function — serverless, per-request billed, running in isolated microVMs — from a container image. Invoke it with scalix_fn_invoke once deployed.",
+      "description": "Deploy a Scalix Function — serverless, per-request billed, running in isolated microVMs — from a container image. Invoke it with scalix_fn_invoke once deployed. A WEB APP needs the raw HTTPS handler: pass invocation_mode=\"http\" so the function URL https://{name}.fn.{domain} proxies each request — method, path, query, headers, body — straight to the app's own server on $PORT (the image's ENTRYPOINT is the app). The default \"handler\" mode runs the platform runner per request and returns the invoke envelope, which no browser can consume.",
       "inputSchema": {
         "properties": {
+          "http_trigger": {
+            "default": true,
+            "description": "true (default) = the function answers on a public HTTPS URL at https://{name}.fn.{domain}; false = internal only, invoked with scalix_fn_invoke (no public URL).",
+            "type": "boolean"
+          },
           "image": {
             "description": "Container image reference",
+            "type": "string"
+          },
+          "invocation_mode": {
+            "description": "Execution model. `handler` (default) = the platform runner calls your export per request (Lambda model). `http` = the raw HTTPS handler (Cloud Run model): the function's public URL https://{name}.fn.{domain} proxies the request to the image's own server on $PORT — what a web app needs, because the path and method are part of the request and a handler-mode function cannot serve browsers. Requires a container image: the image's ENTRYPOINT is the app. Image boots are gated on the node (SCALIX_RUN_OCI_ENABLED); a node without it answers that image-based functions are disabled.",
+            "enum": ["handler", "http"],
             "type": "string"
           },
           "name": {

@@ -1,0 +1,71 @@
+name: Publish to npm (OIDC + Provenance)
+
+# Tokenless npm publish via GitHub Actions OIDC trusted publishing with SLSA
+# provenance (--provenance works because scalixworld/scalix-cloud-mcp is public).
+#
+# ONE-TIME SETUP (Kiran on npmjs.com):
+#   npmjs.com -> package `@scalix-world/scalix-cloud-mcp` -> Settings -> Trusted Publisher -> GitHub Actions:
+#     Organization/user : scalixworld
+#     Repository        : scalix-cloud-mcp
+#     Workflow filename : npm-publish.yml
+#     Environment       : npm-publish
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scalix-cloud-mcp-publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Validate JSON manifests
+        run: |
+          python3 - <<'EOF'
+          import glob, json
+          for path in sorted(glob.glob('*.json') + glob.glob('.*/**/*.json', recursive=True)):
+              with open(path) as f:
+                  json.load(f)
+          print('All JSON manifests parsed cleanly')
+          EOF
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Dry-run package tarball
+        run: npm pack --dry-run
+
+  publish:
+    needs: validate
+    runs-on: ubuntu-latest
+    environment: npm-publish
+    permissions:
+      contents: read
+      id-token: write # OIDC trusted publishing + SLSA provenance
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+
+      # npm OIDC trusted publishing requires npm >= 11.5.1.
+      - run: npm install -g npm@latest
+
+      - run: npm publish --provenance --access public
