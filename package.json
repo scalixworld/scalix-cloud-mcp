@@ -1,6 +1,6 @@
 {
   "name": "@scalix-world/scalix-cloud-mcp",
-  "version": "1.6.2",
+  "version": "1.6.3",
   "description": "Official Scalix Cloud MCP server and plugin — 53 platform tools over one remote endpoint: PostgreSQL, serverless functions, AI inference, storage, computers, KV, DNS, events. https://scalix.world/mcp",
   "type": "module",
   "main": "index.js",
