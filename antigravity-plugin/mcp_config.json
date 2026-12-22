@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "scalix": {
+      "serverUrl": "https://api.scalix.world/v1/mcp"
+    }
+  }
+}

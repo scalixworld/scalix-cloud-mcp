@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "world.scalix/cloud",
   "title": "Scalix Cloud",
-  "description": "The agent-native cloud: database, functions, AI, storage, computers. 53 tools. OAuth or API key.",
+  "description": "The agent-native cloud: database, containers, functions, AI, storage, computers. 50 tools. OAuth or API key.",
   "websiteUrl": "https://scalix.world",
   "repository": {
     "url": "https://github.com/scalixworld/scalix-cloud-mcp",
@@ -20,7 +20,7 @@
       "sizes": ["any"]
     }
   ],
-  "version": "1.6.3",
+  "version": "1.6.4",
   "remotes": [
     {
       "type": "streamable-http",

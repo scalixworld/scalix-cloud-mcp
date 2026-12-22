@@ -96,6 +96,6 @@ For environments that cannot complete a browser OAuth flow, pass a project-scope
 
 ## What You Get
 
-53 tools covering the Scalix Cloud platform: run queries and migrations against Postgres-compatible databases (`ScalixNova`), create and drop database branches, deploy services (`Run`) and functions in isolated microVMs, run persistent Linux machines (`Computers`), manage object storage and KV, run AI inference, and inspect usage and billing. Consequential actions pause for human approval.
+50 tools covering the Scalix Cloud platform: run queries and migrations against Postgres-compatible databases (`ScalixNova`), build and deploy Docker containers (`Scalix Run`), deploy serverless functions in isolated microVMs, run persistent Linux machines (`Computers`), manage object storage and KV, run AI inference, configure custom domains, and inspect usage and billing. Consequential actions pause for human approval.
 
 Troubleshooting: an unauthenticated `POST /v1/mcp` returns HTTP `401` with `WWW-Authenticate` (`resource_metadata="https://api.scalix.world/.well-known/oauth-protected-resource/v1/mcp"`) so OAuth-capable clients can trigger browser consent automatically.

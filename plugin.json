@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "scalix-cloud",
-  "version": "1.6.3",
-  "description": "Operate Scalix Cloud — 53 platform tools over one remote MCP endpoint (PostgreSQL, serverless functions, AI inference, computers, containers, object storage, auth, billing).",
+  "version": "1.6.4",
+  "description": "Operate Scalix Cloud — 50 platform tools over one remote MCP endpoint (PostgreSQL, containers, serverless functions, AI inference, computers, object storage, auth, billing).",
   "author": {
     "name": "Scalix World",
     "url": "https://scalix.world"
